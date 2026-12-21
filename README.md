@@ -1,88 +1,113 @@
-# Internet a prosperita českých regionů
+# Czech Digital Divide
 
-**Czech Digital Divide** · Projekt Power BI pro Datovou akademii ENGETO
+**Internet performance and economic prosperity across eight Czech NUTS 2 regions, 2022–2024**  
+Power BI project for the ENGETO Data Academy
 
-Jak se liší rychlosti naměřené uživateli ČTÚ-NetTestu v osmi regionech soudržnosti a jak souvisejí s příjmy domácností, HDP a zaměstnaností? Report pracuje s roky 2022–2024. Výsledky popisují dostupná měření. Neumožňují odhadovat pokrytí všech domácností ani prokázat příčinný vliv internetu na ekonomiku.
+[Download the Power BI report with data](https://github.com/drpetrkoudelka-ops/Czech-Digital-Divide/raw/refs/heads/main/Czech-Digital-Divide.pbix) · [Power BI source project](Digital.zip) · [Data preparation and analysis scripts](Scripts.zip)
 
-**[Stáhnout sestavu včetně dat (.pbix)](https://github.com/drpetrkoudelka-ops/Czech-Digital-Divide/raw/refs/heads/main/Czech-Digital-Divide.pbix)** · Otevřete v aktuálním Power BI Desktop. Pro kontrolu vyberte na stránce Přehled ČR rok 2024 a Prahu. Při všech sítích uvidíte 72 486 měření a přibližně 73,4 Mb/s.
+Do regions with higher incomes, greater economic output or higher employment also record faster internet speeds? Prague leads on all four measures in 2024. **Excluding Prague reverses the direction of all three correlations.** With only eight regions and a self-selected sample of tests, the evidence is too limited to establish a causal relationship.
 
-## Jak se liší rychlosti mezi regiony?
+## Explore the report
 
-V roce 2024 měla Praha nejvyšší medián rychlosti stahování (73,44 Mb/s), následovaná Moravskoslezskem (41,16 Mb/s). Nejnižší medián vykázal Jihozápad (30,46 Mb/s). Střední Čechy přitom měly druhý nejvyšší příjem domácností (19 400 PPS na osobu), ale v rychlosti stahování obsadily sedmou příčku. Pořadí regionů podle příjmu a rychlosti se tedy liší.
+Open `Czech-Digital-Divide.pbix` in a recent version of Power BI Desktop. The file includes the aggregated data. To check the results, select **2024** and **Prague** on the Overview page and leave the **Test connection** filter at **All**. The cards should show **42,403 tests** and **79.4 Mbps**.
 
-Rozdíl mezi Prahou a Jihozápadem činil 42,97 Mb/s. I po vynechání Prahy zbývá mezi nejrychlejším a nejpomalejším regionem rozdíl 10,69 Mb/s. V roce 2024 byla navíc v Moravskoslezsku nejdelší mediánová odezva (22,1 ms). Rychlé stahování tedy samo o sobě nezaručuje krátkou odezvu.
+| Page | What to explore |
+| --- | --- |
+| Overview | Compare regional download speeds and disposable income for one year. |
+| Internet | Select LAN / Ethernet or Mobile to compare monthly speeds, latency and test counts over time. |
+| Economy | Compare GDP, household income and employment. Use the group filter to isolate Prague or the other seven regions. |
+| Relationships | Select one year and compare the scatter plots before and after excluding Prague. |
+| Regional profile | Select one region to see its annual results and download speed gap relative to all eight regions. |
 
-## Jak se měření vyvíjela?
+Use the navigation bar at the bottom of each page. Filters apply to the current page. The **Test connection** filter affects internet metrics only.
 
-| Rok | Platná měření s polohou v ČR | Medián regionálních mediánů | Bez Prahy |
-|---|---:|---:|---:|
-| 2022 | 217 284 | 28,71 Mb/s | 28,56 Mb/s |
-| 2023 | 471 947 | 32,84 Mb/s | 32,26 Mb/s |
-| 2024 | 535 468 | 36,66 Mb/s | 33,41 Mb/s |
+## Why exclude Wi-Fi and separate mobile tests?
 
-Mezi roky 2023 a 2024 se medián stahování zvýšil ve všech osmi regionech. Nejvíce vzrostl v Praze (+15,04 Mb/s), nejméně na Jihozápadě (+0,95 Mb/s). Při srovnání s rokem 2022 je nutná opatrnost kvůli tehdejší převaze měření přes LAN.
+**Wi-Fi can be the bottleneck.** A test measures the entire path from a device to a server. Router placement, walls, interference and device limits can slow the local wireless link even when the broadband line is fast. The report excludes Wi-Fi from every chart, card, table and calculation, including **All**. See [Ofcom’s guidance on Wi-Fi and broadband speeds](https://www.ofcom.org.uk/phones-and-broadband/service-quality/broadband-wifi-help).
 
-## Souvisí rychlejší internet s ekonomickou situací?
+**Mobile performance varies by location and time.** Local 4G and 5G availability, signal strength, network congestion and device capabilities can all affect speed. Regional differences in the share of mobile tests can therefore change the combined median. These data do not establish uniform mobile quality across Czechia. See [Ofcom’s explanation of mobile coverage and performance](https://www.ofcom.org.uk/mobile-coverage-checker?language=en).
 
-Pro každý rok porovnáváme regionální medián stahování přes všechny sítě s každým ekonomickým ukazatelem zvlášť. Tabulka uvádí Pearsonův korelační koeficient pro rok 2024. Každý region má stejnou váhu. Kladné hodnoty znamenají, že vyšší hodnoty obou ukazatelů mají tendenci se vyskytovat společně, záporné značí opačný směr.
+Use **Test connection** to compare samples on the same basis.
 
-| Ukazatel | Osm regionů | Sedm regionů bez Prahy |
-|---|---:|---:|
-| HDP na obyvatele v EUR | +0,91 | −0,41 |
-| Čistý disponibilní příjem na osobu v PPS | +0,78 | −0,53 |
-| Zaměstnanost ve věku 20–64 let | +0,44 | −0,67 |
+- **LAN / Ethernet** excludes direct mobile tests. It is the closest available proxy for a wired connection to the router. A mobile or fixed wireless service can still supply that router. NetTest does not reliably identify the underlying last-mile technology in these records.
+- **Mobile** includes cellular tests, including mixed or unspecified generations. It cannot isolate the effect of 5G deployment.
+- **All** pools the individual LAN / Ethernet and mobile tests before calculating each regional median. Unclassified connections are excluded.
 
-**HDP.** Praha má vysoké HDP na osobu (62 400 EUR) i rychlost. Severozápad s nejnižším HDP (19 900 EUR) byl v rychlosti třetí (41,02 Mb/s).
+## How large are the regional differences?
 
-**Kupní síla.** Ani podle disponibilního příjmu nelze spolehlivě odhadnout rychlost. Střední Čechy s příjmem 19 400 PPS zaostaly v rychlosti za Moravskoslezskem s 16 000 PPS o 9,60 Mb/s.
+In 2024, Prague recorded the highest combined median download speed at 79.42 Mbps and Central Bohemia the lowest at 34.42 Mbps. The gap was **45.00 Mbps**. Excluding Prague reduced the gap to 15.00 Mbps. All speed columns below show regional medians in Mbps.
 
-**Zaměstnanost.** Moravskoslezsko mělo nejnižší zaměstnanost (79,7 %) a druhé nejrychlejší stahování. Jihozápad se zaměstnaností 83,4 % měl nejpomalejší stahování.
+| Region | Combined | LAN / Ethernet | Mobile | GDP per capita (EUR) | Income per capita (PPS) | Employment, ages 20–64 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Prague | 79.42 | 82.01 | 69.66 | 62,400 | 23,800 | 85.1% |
+| Moravia-Silesia | 49.42 | 48.21 | 54.21 | 23,100 | 16,000 | 79.7% |
+| Southeast | 45.68 | 45.70 | 45.60 | 27,300 | 17,600 | 82.8% |
+| Northwest | 44.64 | 47.23 | 33.89 | 19,900 | 15,700 | 79.8% |
+| Central Moravia | 39.07 | 40.41 | 34.41 | 24,100 | 16,300 | 81.4% |
+| Northeast | 36.16 | 40.18 | 23.18 | 24,300 | 16,800 | 81.4% |
+| Southwest | 35.39 | 38.32 | 25.57 | 24,500 | 17,300 | 83.4% |
+| Central Bohemia | 34.42 | 36.60 | 26.11 | 27,200 | 19,400 | 83.4% |
 
-**Závěr.** Po vynechání Prahy se u všech tří ukazatelů obrátí znaménko korelace. Stejná změna směru nastala také v letech 2022 a 2023. Výsledek výrazně závisí na jediném regionu. Ze sedmi či osmi pozorování za rok nelze vyvozovat, že rychlejší internet zvyšuje nebo snižuje prosperitu. Pro podrobnější šetření doporučuji porovnat Jihozápad a Střední Čechy po jednotlivých technologiích a doplnit údaje o dostupnosti připojení v obcích.
+Moravia-Silesia was the only region where mobile downloads were faster than LAN / Ethernet in 2024. The difference was 6.00 Mbps. The largest gap in the other direction was in the Northeast, where LAN / Ethernet was 17.00 Mbps faster. The two samples involve different users and devices.
 
-## Proč období končí rokem 2024?
+## How did speeds change?
 
-Při kontrole 21. 12. 2026 bylo za rok 2025 dostupných všech 12 měsíčních archivů ČTÚ i zaměstnanost pro osm regionů. U regionálního HDP a čistého disponibilního příjmu domácností chyběly v použitých řadách Eurostatu údaje za rok 2025 pro všech osm regionů. Rok 2024 je poslední společný rok. Výběr 2022–2024 umožňuje porovnat tři celé roky bez dosazování starších ekonomických hodnot. Odkazy a kódy řad uvádí oddíl Zdroje a úpravy.
+| Year | Included tests | Combined (Mbps) | LAN / Ethernet (Mbps) | Mobile (Mbps) |
+| --- | ---: | ---: | ---: | ---: |
+| 2022 | 178,826 | 29.29 | 29.66 | 21.98 |
+| 2023 | 242,878 | 37.35 | 38.32 | 33.65 |
+| 2024 | 268,877 | 41.86 | 43.06 | 34.15 |
 
-## Rozsah měření
+Each value is the median of eight regional medians. From 2023 to 2024, combined speeds rose in seven regions. Central Moravia slipped from 39.40 to 39.07 Mbps. Almost all included tests from January through November 2022 used LAN / Ethernet. The 2022 mobile sample mainly represents December.
 
-Z 3 173 529 záznamů prošlo výběrem 1 224 699 (38,6 %). Vyřazeno bylo 75 neplatných testů, 1 918 058 záznamů kvůli poloze nebo její přesnosti a 30 697 bodů mimo použité polygony. Část dat bez použitelné polohy může mít jiné vlastnosti než zahrnutá měření.
+## Does excluding mobile tests change the economic picture?
 
-## Otevření a práce s reportem
+The values below are Pearson correlations for 2024. Each region contributes one observation. Positive values indicate that higher download speeds and higher economic values tend to occur together. Negative values indicate the opposite pattern.
 
-Pro práci se zdrojovou verzí stáhněte [projekt Power BI](Digital.zip) a rozbalte celý archiv do jedné složky. V Power BI Desktop s podporou projektů a formátu PBIR otevřete soubor `PowerBI/Digital.pbip` a zvolte **Aktualizovat**. Tabulky jsou vložené přímo do dotazů Power Query. Připojení k externím databázím ani cesty k místním souborům nejsou pro načtení modelu potřeba.
+| Test connection | Regions | GDP per capita | Net household disposable income per capita | Employment rate |
+| --- | --- | ---: | ---: | ---: |
+| Combined | All eight | +0.89 | +0.74 | +0.40 |
+| LAN / Ethernet | All eight | +0.92 | +0.78 | +0.44 |
+| Mobile | All eight | +0.74 | +0.57 | +0.24 |
+| Combined | Excluding Prague | −0.36 | −0.58 | −0.67 |
+| LAN / Ethernet | Excluding Prague | −0.51 | −0.68 | −0.75 |
+| Mobile | Excluding Prague | −0.08 | −0.38 | −0.48 |
 
-1. **Přehled ČR** porovnává regiony podle stahování a příjmů. Začněte výběrem roku 2024.
-2. **Internet** ukazuje měsíční mediány, odezvu a velikost vzorku. Zvolte jednu síť pro srovnání v čase.
-3. **Ekonomika** porovnává HDP, příjmy a zaměstnanost. Přepínač skupiny oddělí Prahu od ostatních regionů.
-4. **Souvislosti** porovnávají ekonomické ukazatele s rychlostí. Vyberte jeden rok a zopakujte srovnání bez Prahy.
-5. **Detail regionu** ukazuje rozdíl proti referenční hodnotě všech regionů. Vyberte jeden region a sledujte roční hodnoty.
+**Excluding mobile tests strengthens all three associations in absolute terms.** The GDP correlation changes most outside Prague, moving from −0.36 for both connection types combined to −0.51 for LAN / Ethernet alone. For mobile tests alone it is close to zero (−0.08).
 
-Dole je navigátor stránek. Průřezy platí pro aktuální stránku. Ve výchozím stavu se počítá se všemi sítěmi. Při více hodnotách technologie používá míra kategorii Vše.
+- **Economic output.** Prague led on both GDP and download speed. The Northwest ranked last for GDP but fourth for combined speed.
+- **Purchasing power.** Central Bohemia ranked second for income and last for combined download speed. Its median was 15.00 Mbps lower than in Moravia-Silesia, where income was 3,400 PPS lower per person.
+- **Employment.** Moravia-Silesia had the lowest employment rate and the second-fastest combined downloads.
 
-## Jak číst hodnoty
+Excluding Prague reversed the signs of all three combined correlations in each of the three years. Seven or eight observations cannot establish causation. To investigate further, compare municipalities using independent data on fixed-line availability, mobile coverage and local population density.
 
-- Rychlost v Mb/s je počet kbit/s dělený 1 000. Odezva je v ms. Čím méně ms, tím kratší čekání. Jeden test není jeden unikátní člověk.
-- Medián se počítá ze všech přijatých testů zvlášť za každý region, rok a síť. Měsíce se zpracovávají zvlášť. Kategorie Vše má vlastní medián z jednotlivých měření. **Nesčítejte** její počty se síťovými kategoriemi. DAX vybírá právě jeden souhrn.
-- Při více regionech či letech má každý dostupný region a rok stejnou váhu. Report počítá medián z regionálních ročních mediánů, u měsíčních bodů z měsíčních mediánů. Ekonomické karty jsou prosté průměry. Jde o regionální srovnání, nikoli oficiální národní statistiku.
-- HDP v běžných eurech na obyvatele zahrnuje cenové i kurzové vlivy. Čistý disponibilní příjem domácností na obyvatele v PPS přibližuje kupní sílu při použití celostátní parity. Nezachycuje odlišné životní náklady uvnitř ČR. Zaměstnanost je podíl zaměstnaných mezi lidmi ve věku 20–64 let obou pohlaví.
-- V lednu až listopadu 2022 připadlo 144 204 ze 144 211 přijatých testů na LAN/Ethernet. Změny technologií, četnost opakovaných testů i chybějící poloha mohou zkreslit trend. LAN nemusí znamenat pevnou přípojku.
+## Why does the comparison end in 2024?
 
-## Zdroje a úpravy
+On 21 December 2026, all twelve monthly NetTest archives for 2025 were available, as were employment rates for all eight regions. The selected Eurostat series for regional GDP and net household disposable income returned no 2025 observations for any Czech NUTS 2 region. **2024 was the latest common year** across all four sources. The report uses three full years without carrying economic values forward.
 
-- [ČTÚ-NetTest, otevřená data](https://nettest.ctu.gov.cz/cs/Opendata) · Český telekomunikační úřad · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Měsíční CSV v UTC, filtrování, územní přiřazení a agregace vlastní. Vylučujeme příznak implausible, chybějící veličiny, nekladné rychlosti a záporný ping. Vyžadujeme souřadnice a udanou přesnost větší než 0 a nejvýše 1 000 m. Jde o zvolený práh. Blízko hranic může nastat chybná klasifikace.
-- [Eurostat GISCO, NUTS 2021](https://gisco-services.ec.europa.eu/distribution/v2/nuts/) · © EuroGeographics pro administrativní hranice · generalizace 1 : 1 000 000, EPSG 4326. Přiřazení bodem uvnitř jednoho z osmi českých polygonů NUTS 2. Hranice se v repozitáři nešíří.
-- Eurostat · [HDP](https://ec.europa.eu/eurostat/databrowser/view/nama_10r_2gdp/default/table?lang=en) EUR_HAB · [Příjmy domácností](https://ec.europa.eu/eurostat/databrowser/view/nama_10r_2hhinc/default/table?lang=en) B6N, BAL, PPS_EU27_2020_HAB · [Zaměstnanost](https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfe2emprt/default/table?lang=en) Y20-64, T, PC. Výpočty autora. Data mohou být zpětně revidována.
+## Data quality and interpretation
 
-## Datový model
+Of 3,173,529 test records, **690,581 (21.8%)** met the inclusion criteria. The filters excluded 75 invalid tests, 1,918,058 records with missing or insufficiently precise location data and 30,697 points outside the selected polygons. We then excluded 533,807 Wi-Fi tests (including two IWLAN records labelled 4G) and 311 unclassified tests. Tests without usable locations may differ from those included.
 
-Dimenze Region a Rok filtrují tři faktové tabulky Internet, Mesice a Ekonomika šesti relacemi 1 ku více. Volba je odpojený průřez pro míry SELECTEDVALUE. Počítaný sloupec Skupina rozděluje regiony na Prahu a zbytek ČR. V modelu je hierarchie Skupina → Region.
+- Each test is an observation. One person may run multiple tests. Voluntary tests cannot establish household coverage or represent every connection in a region.
+- Download and upload speeds are in Mbps, converted from kbit/s by dividing by 1,000. Latency is in milliseconds. Lower latency means less delay. LAN describes the test connection and does not establish the underlying access technology.
+- Regional medians are calculated from individual tests for each year and month separately. The **All** category uses the original observations across network types. Adding its count to the separate network counts would double-count tests.
+- For multiple regions or years, the report takes the median of regional annual medians and the unweighted mean of economic indicators. Monthly charts use regional monthly medians. These summaries give equal weight to each regional period and differ from national population-weighted statistics.
+- GDP per capita in current euros reflects price and exchange rate movements. Net household disposable income per person in purchasing power standards (PPS) uses national price adjustments and cannot capture differences in living costs within Czechia. Employment covers people aged 20–64 of both sexes.
 
-## Reprodukce výpočtů
+## Sources and processing
 
-Pro výpočet korelací použijte Python 3.10 nebo novější. Volitelně rozbalte [Skripty.zip](Skripty.zip) do samostatné složky. Skripty přímo stáhnou veřejné zdroje, vytvoří agregované CSV, znovu sestaví projekt a ověří součty a odkazy polí. Kontrola struktury nenahrazuje test vykreslení v Power BI Desktop.
+- [ČTÚ-NetTest open data](https://nettest.ctu.gov.cz/cs/Opendata) · Czech Telecommunication Office · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Monthly CSV files in UTC. The project excludes implausible tests, missing metrics, nonpositive speeds and negative latency. Location accuracy must be greater than zero and at most 1,000 metres. The connection filter uses cat_technology (LAN, Ethernet, cellular generations or MOBILE) and excludes WLAN and IWLAN records. The project assigns tests to regions and aggregates the results.
+- [Eurostat GISCO, NUTS 2021](https://gisco-services.ec.europa.eu/distribution/v2/nuts/) · © EuroGeographics for the administrative boundaries · 1:1,000,000 scale, EPSG 4326. Point-in-polygon assignment can misclassify observations near borders. Boundary files and individual test records are excluded from this repository.
+- Eurostat [regional GDP](https://ec.europa.eu/eurostat/databrowser/view/nama_10r_2gdp/default/table?lang=en) (EUR_HAB), [household income](https://ec.europa.eu/eurostat/databrowser/view/nama_10r_2hhinc/default/table?lang=en) (B6N, BAL, PPS_EU27_2020_HAB) and [employment](https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfe2emprt/default/table?lang=en) (Y20-64, T, PC). Source data may be revised.
 
-Z kořenové složky v samostatném prostředí Python 3.12 spusťte následující příkazy. Generování přepíše model a definice vizuálů. Před ručními úpravami uchovejte vlastní kopii. Při změně filtrů nebo revizi dat začněte s novou složkou .cache.
+## Power BI model and reproducibility
+
+The Region and Year dimensions filter Internet, Monthly and Economy through six one-to-many relationships. The disconnected Selection table controls network measures through SELECTEDVALUE. The calculated Group column separates Prague from the other regions and forms the first level of the Group → Region hierarchy.
+
+To edit the source project, extract [Digital.zip](Digital.zip), open `PowerBI/Digital.pbip` in Power BI Desktop with PBIR support and select **Refresh**. The aggregate tables are embedded in Power Query. No external database connection or local data path is required.
+
+To reproduce the analysis from public sources, extract [Scripts.zip](Scripts.zip) in a separate folder. Run these commands from that folder with Python 3.10 or later.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -90,7 +115,7 @@ python scripts/download.py
 python scripts/prepare.py
 python scripts/report.py
 python scripts/check.py
-python scripts/vysledky.py
+python scripts/analysis.py
 ```
 
-Měsíční počty vyřazených měření jsou v generovaném souboru `data/Kontrola.csv`.
+The scripts generate the aggregate tables, the monthly exclusion log in `data/Audit.csv`, the Power BI source project and the correlation results. The checks verify counts, visual boundaries and model field references.
