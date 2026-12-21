@@ -4,15 +4,53 @@
 
 Jak se liší rychlosti naměřené uživateli ČTÚ-NetTestu v osmi regionech soudržnosti a jak souvisejí s příjmy domácností, HDP a zaměstnaností? Report pracuje s roky 2022–2024. Výsledky popisují dostupná měření. Neumožňují odhadovat pokrytí všech domácností ani prokázat příčinný vliv internetu na ekonomiku.
 
-## Výběr výsledků
+**[Stáhnout sestavu včetně dat (.pbix)](https://github.com/drpetrkoudelka-ops/Czech-Digital-Divide/raw/refs/heads/main/Czech-Digital-Divide.pbix)** · Otevřete v aktuálním Power BI Desktop. Pro kontrolu vyberte na stránce Přehled ČR rok 2024 a Prahu. Při všech sítích uvidíte 72 486 měření a přibližně 73,4 Mb/s.
+
+## Jak se liší rychlosti mezi regiony?
 
 V roce 2024 měla Praha nejvyšší medián rychlosti stahování (73,44 Mb/s), následovaná Moravskoslezskem (41,16 Mb/s). Nejnižší medián vykázal Jihozápad (30,46 Mb/s). Střední Čechy přitom měly druhý nejvyšší příjem domácností (19 400 PPS na osobu), ale v rychlosti stahování obsadily sedmou příčku. Pořadí regionů podle příjmu a rychlosti se tedy liší.
+
+Rozdíl mezi Prahou a Jihozápadem činil 42,97 Mb/s. I po vynechání Prahy zbývá mezi nejrychlejším a nejpomalejším regionem rozdíl 10,69 Mb/s. V roce 2024 byla navíc v Moravskoslezsku nejdelší mediánová odezva (22,1 ms). Rychlé stahování tedy samo o sobě nezaručuje krátkou odezvu.
+
+## Jak se měření vyvíjela?
+
+| Rok | Platná měření s polohou v ČR | Medián regionálních mediánů | Bez Prahy |
+|---|---:|---:|---:|
+| 2022 | 217 284 | 28,71 Mb/s | 28,56 Mb/s |
+| 2023 | 471 947 | 32,84 Mb/s | 32,26 Mb/s |
+| 2024 | 535 468 | 36,66 Mb/s | 33,41 Mb/s |
+
+Mezi roky 2023 a 2024 se medián stahování zvýšil ve všech osmi regionech. Nejvíce vzrostl v Praze (+15,04 Mb/s), nejméně na Jihozápadě (+0,95 Mb/s). Při srovnání s rokem 2022 je nutná opatrnost kvůli tehdejší převaze měření přes LAN.
+
+## Souvisí rychlejší internet s ekonomickou situací?
+
+Pro každý rok porovnáváme regionální medián stahování přes všechny sítě s každým ekonomickým ukazatelem zvlášť. Tabulka uvádí Pearsonův korelační koeficient pro rok 2024. Každý region má stejnou váhu. Kladné hodnoty znamenají, že vyšší hodnoty obou ukazatelů mají tendenci se vyskytovat společně, záporné značí opačný směr.
+
+| Ukazatel | Osm regionů | Sedm regionů bez Prahy |
+|---|---:|---:|
+| HDP na obyvatele v EUR | +0,91 | −0,41 |
+| Čistý disponibilní příjem na osobu v PPS | +0,78 | −0,53 |
+| Zaměstnanost ve věku 20–64 let | +0,44 | −0,67 |
+
+**HDP.** Praha má vysoké HDP na osobu (62 400 EUR) i rychlost. Severozápad s nejnižším HDP (19 900 EUR) byl v rychlosti třetí (41,02 Mb/s).
+
+**Kupní síla.** Ani podle disponibilního příjmu nelze spolehlivě odhadnout rychlost. Střední Čechy s příjmem 19 400 PPS zaostaly v rychlosti za Moravskoslezskem s 16 000 PPS o 9,60 Mb/s.
+
+**Zaměstnanost.** Moravskoslezsko mělo nejnižší zaměstnanost (79,7 %) a druhé nejrychlejší stahování. Jihozápad se zaměstnaností 83,4 % měl nejpomalejší stahování.
+
+**Závěr.** Po vynechání Prahy se u všech tří ukazatelů obrátí znaménko korelace. Stejná změna směru nastala také v letech 2022 a 2023. Výsledek výrazně závisí na jediném regionu. Ze sedmi či osmi pozorování za rok nelze vyvozovat, že rychlejší internet zvyšuje nebo snižuje prosperitu. Pro podrobnější šetření doporučuji porovnat Jihozápad a Střední Čechy po jednotlivých technologiích a doplnit údaje o dostupnosti připojení v obcích.
+
+## Proč období končí rokem 2024?
+
+Při kontrole 21. 12. 2026 bylo za rok 2025 dostupných všech 12 měsíčních archivů ČTÚ i zaměstnanost pro osm regionů. U regionálního HDP a čistého disponibilního příjmu domácností chyběly v použitých řadách Eurostatu údaje za rok 2025 pro všech osm regionů. Rok 2024 je poslední společný rok. Výběr 2022–2024 umožňuje porovnat tři celé roky bez dosazování starších ekonomických hodnot. Odkazy a kódy řad uvádí oddíl Zdroje a úpravy.
+
+## Rozsah měření
 
 Z 3 173 529 záznamů prošlo výběrem 1 224 699 (38,6 %). Vyřazeno bylo 75 neplatných testů, 1 918 058 záznamů kvůli poloze nebo její přesnosti a 30 697 bodů mimo použité polygony. Část dat bez použitelné polohy může mít jiné vlastnosti než zahrnutá měření.
 
 ## Otevření a práce s reportem
 
-Stáhněte [projekt Power BI](Digital.zip) a rozbalte celý archiv do jedné složky. V Power BI Desktop s podporou projektů a formátu PBIR otevřete soubor `PowerBI/Digital.pbip` a zvolte **Aktualizovat**. Tabulky jsou vložené přímo do dotazů Power Query. Připojení k externím databázím ani cesty k místním souborům nejsou pro načtení modelu potřeba.
+Pro práci se zdrojovou verzí stáhněte [projekt Power BI](Digital.zip) a rozbalte celý archiv do jedné složky. V Power BI Desktop s podporou projektů a formátu PBIR otevřete soubor `PowerBI/Digital.pbip` a zvolte **Aktualizovat**. Tabulky jsou vložené přímo do dotazů Power Query. Připojení k externím databázím ani cesty k místním souborům nejsou pro načtení modelu potřeba.
 
 1. **Přehled ČR** porovnává regiony podle stahování a příjmů. Začněte výběrem roku 2024.
 2. **Internet** ukazuje měsíční mediány, odezvu a velikost vzorku. Zvolte jednu síť pro srovnání v čase.
@@ -42,7 +80,7 @@ Dimenze Region a Rok filtrují tři faktové tabulky Internet, Mesice a Ekonomik
 
 ## Reprodukce výpočtů
 
-Volitelně rozbalte [Skripty.zip](Skripty.zip) do samostatné složky. Skripty přímo stáhnou veřejné zdroje, vytvoří agregované CSV, znovu sestaví projekt a ověří součty a odkazy polí. Kontrola struktury nenahrazuje test vykreslení v Power BI Desktop.
+Pro výpočet korelací použijte Python 3.10 nebo novější. Volitelně rozbalte [Skripty.zip](Skripty.zip) do samostatné složky. Skripty přímo stáhnou veřejné zdroje, vytvoří agregované CSV, znovu sestaví projekt a ověří součty a odkazy polí. Kontrola struktury nenahrazuje test vykreslení v Power BI Desktop.
 
 Z kořenové složky v samostatném prostředí Python 3.12 spusťte následující příkazy. Generování přepíše model a definice vizuálů. Před ručními úpravami uchovejte vlastní kopii. Při změně filtrů nebo revizi dat začněte s novou složkou .cache.
 
@@ -52,6 +90,7 @@ python scripts/download.py
 python scripts/prepare.py
 python scripts/report.py
 python scripts/check.py
+python scripts/vysledky.py
 ```
 
 Měsíční počty vyřazených měření jsou v generovaném souboru `data/Kontrola.csv`.
