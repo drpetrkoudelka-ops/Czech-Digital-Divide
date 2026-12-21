@@ -5,11 +5,11 @@ Power BI project for the ENGETO Data Academy
 
 [Download the Power BI report with data](https://github.com/drpetrkoudelka-ops/Czech-Digital-Divide/raw/refs/heads/main/Czech-Digital-Divide.pbix) · [Power BI source project](Digital.zip) · [Data preparation and analysis scripts](Scripts.zip)
 
-Do regions with higher incomes, greater economic output or higher employment also record faster internet speeds? Prague leads on all four measures in 2024. **Excluding Prague reverses the direction of all three correlations.** With only eight regions and a self-selected sample of tests, the evidence is too limited to establish a causal relationship.
+Do regions with higher incomes, greater economic output or higher employment also record faster internet speeds? The report focuses on tests whose reported location is **within 15 metres of a registered address point**. It compares LAN / Ethernet and mobile tests. The results describe this sample only.
 
 ## Explore the report
 
-Open `Czech-Digital-Divide.pbix` in a recent version of Power BI Desktop. The file includes the aggregated data. To check the results, select **2024** and **Prague** on the Overview page and leave the **Test connection** filter at **All**. The cards should show **42,403 tests** and **79.4 Mbps**.
+Open `Czech-Digital-Divide.pbix` in a recent version of Power BI Desktop. The file includes the aggregated data. To check the results, select **2024** and **Prague** on the Overview page and leave the **Test connection** filter at **All**. The cards should show **20,501 tests** and **77.8 Mbps**.
 
 | Page | What to explore |
 | --- | --- |
@@ -33,53 +33,74 @@ Use **Test connection** to compare samples on the same basis.
 - **Mobile** includes cellular tests, including mixed or unspecified generations. It cannot isolate the effect of 5G deployment.
 - **All** pools the individual LAN / Ethernet and mobile tests before calculating each regional median. Unclassified connections are excluded.
 
+## What does the address filter change?
+
+For every eligible test, the analysis finds the nearest address point in the Czech Register of Territorial Identification, Addresses and Real Estate (RÚIAN). It retains tests at a distance of **15 metres or less**, including the boundary. The filter applies to every speed, latency and test count in the report.
+
+| Connection | Before filter | Within 15 m | Retained | Within 30 m | Within 50 m |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| All | 690,581 | 428,800 | 62.1% | 584,981 | 632,352 |
+| LAN / Ethernet | 531,286 | 344,313 | 64.8% | 465,552 | 498,090 |
+| Mobile | 159,295 | 84,487 | 53.0% | 119,429 | 134,262 |
+
+**This is a location screen, not a fraud detector.** It removes tests far from registered addresses, including many outdoor or moving tests. A genuine measurement may fall outside the radius in a large building, on a campus or in a rural area. An address point may represent an entrance rather than the device location. A nearby point cannot establish who ran a test or whether its location was genuine.
+
+The 15 m cutoff applies to distance, independently of the reported location accuracy. Of the 428,800 retained tests, 206,604 report a location uncertainty above 15 m. Requiring both distance and reported uncertainty to be at most 15 m would retain 222,196 tests. The 30 m and 50 m columns illustrate sensitivity to the radius. Only the 15 m sample enters Power BI.
+
 ## How large are the regional differences?
 
-In 2024, Prague recorded the highest combined median download speed at 79.42 Mbps and Central Bohemia the lowest at 34.42 Mbps. The gap was **45.00 Mbps**. Excluding Prague reduced the gap to 15.00 Mbps. All speed columns below show regional medians in Mbps.
+In 2024 the median of regional median download speeds changed from 41.86 to 39.33 Mbps after the address filter. This reflects a different mix of observations, not a change in network performance over time.
 
-| Region | Combined | LAN / Ethernet | Mobile | GDP per capita (EUR) | Income per capita (PPS) | Employment, ages 20–64 |
+| Region | Combined (Mbps) | LAN / Ethernet (Mbps) | Mobile (Mbps) | GDP per capita (EUR) | Income per capita (PPS) | Employment, ages 20–64 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Prague | 79.42 | 82.01 | 69.66 | 62,400 | 23,800 | 85.1% |
-| Moravia-Silesia | 49.42 | 48.21 | 54.21 | 23,100 | 16,000 | 79.7% |
-| Southeast | 45.68 | 45.70 | 45.60 | 27,300 | 17,600 | 82.8% |
-| Northwest | 44.64 | 47.23 | 33.89 | 19,900 | 15,700 | 79.8% |
-| Central Moravia | 39.07 | 40.41 | 34.41 | 24,100 | 16,300 | 81.4% |
-| Northeast | 36.16 | 40.18 | 23.18 | 24,300 | 16,800 | 81.4% |
-| Southwest | 35.39 | 38.32 | 25.57 | 24,500 | 17,300 | 83.4% |
-| Central Bohemia | 34.42 | 36.60 | 26.11 | 27,200 | 19,400 | 83.4% |
+| Prague | 77.80 | 81.17 | 65.01 | 62,400 | 23,800 | 85.1% |
+| Moravia-Silesia | 47.76 | 45.58 | 56.11 | 23,100 | 16,000 | 79.7% |
+| Southeast | 45.22 | 45.34 | 44.18 | 27,300 | 17,600 | 82.8% |
+| Northwest | 42.94 | 45.10 | 33.06 | 19,900 | 15,700 | 79.8% |
+| Northeast | 35.73 | 39.55 | 21.21 | 24,300 | 16,800 | 81.4% |
+| Central Moravia | 35.70 | 38.47 | 25.02 | 24,100 | 16,300 | 81.4% |
+| Southwest | 32.69 | 36.21 | 21.74 | 24,500 | 17,300 | 83.4% |
+| Central Bohemia | 31.46 | 33.16 | 23.86 | 27,200 | 19,400 | 83.4% |
 
-Moravia-Silesia was the only region where mobile downloads were faster than LAN / Ethernet in 2024. The difference was 6.00 Mbps. The largest gap in the other direction was in the Northeast, where LAN / Ethernet was 17.00 Mbps faster. The two samples involve different users and devices.
+The gap between Prague and Central Bohemia was 46.33 Mbps. The connection types cover different users and devices.
 
 ## How did speeds change?
 
 | Year | Included tests | Combined (Mbps) | LAN / Ethernet (Mbps) | Mobile (Mbps) |
 | --- | ---: | ---: | ---: | ---: |
-| 2022 | 178,826 | 29.29 | 29.66 | 21.98 |
-| 2023 | 242,878 | 37.35 | 38.32 | 33.65 |
-| 2024 | 268,877 | 41.86 | 43.06 | 34.15 |
+| 2022 | 118,511 | 27.73 | 28.21 | 20.41 |
+| 2023 | 147,233 | 34.80 | 37.62 | 29.16 |
+| 2024 | 163,056 | 39.33 | 42.32 | 29.04 |
 
-Each value is the median of eight regional medians. From 2023 to 2024, combined speeds rose in seven regions. Central Moravia slipped from 39.40 to 39.07 Mbps. Almost all included tests from January through November 2022 used LAN / Ethernet. The 2022 mobile sample mainly represents December.
+Each value is the median of regional medians. Almost all tests from January through November 2022 used LAN / Ethernet. The 2022 mobile sample mainly represents December.
 
-## Does excluding mobile tests change the economic picture?
+## How does speed relate to the economy?
 
-The values below are Pearson correlations for 2024. Each region contributes one observation. Positive values indicate that higher download speeds and higher economic values tend to occur together. Negative values indicate the opposite pattern.
+Pearson correlations for 2024 give one observation to each region. Positive values indicate that higher download speeds and economic values tend to occur together. Negative values indicate the opposite pattern.
 
-| Test connection | Regions | GDP per capita | Net household disposable income per capita | Employment rate |
+| Connection | Regions | GDP per capita | Net household disposable income per capita | Employment rate |
 | --- | --- | ---: | ---: | ---: |
-| Combined | All eight | +0.89 | +0.74 | +0.40 |
-| LAN / Ethernet | All eight | +0.92 | +0.78 | +0.44 |
-| Mobile | All eight | +0.74 | +0.57 | +0.24 |
-| Combined | Excluding Prague | −0.36 | −0.58 | −0.67 |
-| LAN / Ethernet | Excluding Prague | −0.51 | −0.68 | −0.75 |
-| Mobile | Excluding Prague | −0.08 | −0.38 | −0.48 |
+| All | All eight | +0.88 | +0.73 | +0.38 |
+| LAN / Ethernet | All eight | +0.92 | +0.77 | +0.44 |
+| Mobile | All eight | +0.66 | +0.51 | +0.16 |
+| All | Excluding Prague | -0.32 | -0.56 | -0.65 |
+| LAN / Ethernet | Excluding Prague | -0.45 | -0.68 | -0.69 |
+| Mobile | Excluding Prague | -0.11 | -0.34 | -0.50 |
 
-**Excluding mobile tests strengthens all three associations in absolute terms.** The GDP correlation changes most outside Prague, moving from −0.36 for both connection types combined to −0.51 for LAN / Ethernet alone. For mobile tests alone it is close to zero (−0.08).
+**The association depends strongly on Prague.** Across all eight regions in 2024, the combined correlation with GDP per capita was +0.88. Excluding Prague changed it to −0.32. Central Bohemia ranked second for disposable income but last for combined download speed. Moravia-Silesia had the lowest employment rate and the second-fastest combined downloads. With seven or eight observations, these comparisons cannot establish causation.
 
-- **Economic output.** Prague led on both GDP and download speed. The Northwest ranked last for GDP but fourth for combined speed.
-- **Purchasing power.** Central Bohemia ranked second for income and last for combined download speed. Its median was 15.00 Mbps lower than in Moravia-Silesia, where income was 3,400 PPS lower per person.
-- **Employment.** Moravia-Silesia had the lowest employment rate and the second-fastest combined downloads.
+### How sensitive are the findings to the radius?
 
-Excluding Prague reversed the signs of all three combined correlations in each of the three years. Seven or eight observations cannot establish causation. To investigate further, compare municipalities using independent data on fixed-line availability, mobile coverage and local population density.
+The following comparison holds the year (2024), the eight regions and the connection definitions constant. The speed statistic is the median of regional median downloads in Mbps. The first row shows the same eligible sample before applying the address screen.
+
+| Radius | Tests | Combined | LAN / Ethernet | Mobile | GDP correlation | GDP correlation without Prague |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| No distance limit | 268,877 | 41.86 | 43.06 | 34.15 | +0.89 | −0.36 |
+| **15 m** | **163,056** | **39.33** | **42.32** | **29.04** | **+0.88** | **−0.32** |
+| 30 m | 223,164 | 41.02 | 42.65 | 32.40 | +0.89 | −0.36 |
+| 50 m | 241,603 | 41.85 | 42.96 | 34.07 | +0.89 | −0.38 |
+
+The 15 m rule removes 39.4% of eligible tests in 2024. The mobile speed statistic falls by 5.11 Mbps, compared with 0.73 Mbps for LAN / Ethernet. The direction of the GDP correlation remains the same at each radius for a given set of regions. The screen affects which tests are represented and cannot identify deliberate manipulation.
 
 ## Why does the comparison end in 2024?
 
@@ -87,7 +108,7 @@ On 21 December 2026, all twelve monthly NetTest archives for 2025 were available
 
 ## Data quality and interpretation
 
-Of 3,173,529 test records, **690,581 (21.8%)** met the inclusion criteria. The filters excluded 75 invalid tests, 1,918,058 records with missing or insufficiently precise location data and 30,697 points outside the selected polygons. We then excluded 533,807 Wi-Fi tests (including two IWLAN records labelled 4G) and 311 unclassified tests. Tests without usable locations may differ from those included.
+Of 3,173,529 test records, **690,581 (21.8%)** passed the initial quality, geography and connection filters. The filters excluded 75 invalid tests, 1,918,058 records with missing or insufficiently precise location data and 30,697 points outside the selected polygons. We then excluded 533,807 Wi-Fi tests (including two IWLAN records labelled 4G) and 311 unclassified tests. The 15 m screen then removed 261,781 tests and retained 428,800. Tests without usable locations may differ from those included.
 
 - Each test is an observation. One person may run multiple tests. Voluntary tests cannot establish household coverage or represent every connection in a region.
 - Download and upload speeds are in Mbps, converted from kbit/s by dividing by 1,000. Latency is in milliseconds. Lower latency means less delay. LAN describes the test connection and does not establish the underlying access technology.
@@ -96,6 +117,8 @@ Of 3,173,529 test records, **690,581 (21.8%)** met the inclusion criteria. The f
 - GDP per capita in current euros reflects price and exchange rate movements. Net household disposable income per person in purchasing power standards (PPS) uses national price adjustments and cannot capture differences in living costs within Czechia. Employment covers people aged 20–64 of both sexes.
 
 ## Sources and processing
+
+- [Czech Office for Surveying, Mapping and Cadastre (ČÚZK), RÚIAN address points](https://atom.cuzk.gov.cz/RUIAN-CSV-ADR-ST/RUIAN-CSV-ADR-ST.xml). The [2022](https://vdp.cuzk.gov.cz/vymenny_format/csv/20221231_OB_ADR_csv.zip), [2023](https://vdp.cuzk.gov.cz/vymenny_format/csv/20231231_OB_ADR_csv.zip) and [2024](https://vdp.cuzk.gov.cz/vymenny_format/csv/20241231_OB_ADR_csv.zip) snapshots are dated 31 December of each test year. Addresses may have changed between the test and year-end. S-JTSK coordinates are transformed to WGS84. A spatial index finds the nearest address candidate, then an ellipsoidal distance is calculated in metres. Only points with coordinates are usable.
 
 - [ČTÚ-NetTest open data](https://nettest.ctu.gov.cz/cs/Opendata) · Czech Telecommunication Office · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Monthly CSV files in UTC. The project excludes implausible tests, missing metrics, nonpositive speeds and negative latency. Location accuracy must be greater than zero and at most 1,000 metres. The connection filter uses cat_technology (LAN, Ethernet, cellular generations or MOBILE) and excludes WLAN and IWLAN records. The project assigns tests to regions and aggregates the results.
 - [Eurostat GISCO, NUTS 2021](https://gisco-services.ec.europa.eu/distribution/v2/nuts/) · © EuroGeographics for the administrative boundaries · 1:1,000,000 scale, EPSG 4326. Point-in-polygon assignment can misclassify observations near borders. Boundary files and individual test records are excluded from this repository.
@@ -113,9 +136,12 @@ To reproduce the analysis from public sources, extract [Scripts.zip](Scripts.zip
 python -m pip install -r requirements.txt
 python scripts/download.py
 python scripts/prepare.py
+python scripts/addresses.py
+python scripts/locations.py
+python scripts/filter_addresses.py
 python scripts/report.py
 python scripts/check.py
 python scripts/analysis.py
 ```
 
-The scripts generate the aggregate tables, the monthly exclusion log in `data/Audit.csv`, the Power BI source project and the correlation results. The checks verify counts, visual boundaries and model field references.
+Keep the local `.cache` directory private. It contains individual locations. Use a fresh folder when changing source files or processing rules. The scripts generate the aggregate tables, the regional sensitivity table in `data/AddressImpact.csv`, the monthly exclusion log in `data/Audit.csv`, the Power BI source project and the correlation results. The checks verify counts, visual boundaries and model field references.
