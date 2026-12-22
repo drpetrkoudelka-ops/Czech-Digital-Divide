@@ -5,7 +5,11 @@ Power BI project for the ENGETO Data Academy
 
 [Download the Power BI report with data](https://github.com/drpetrkoudelka-ops/Czech-Digital-Divide/raw/refs/heads/main/Czech-Digital-Divide.pbix) · [Power BI source project](Digital.zip) · [Data preparation and analysis scripts](Scripts.zip)
 
-Do regions with higher incomes, greater economic output or higher employment also record faster internet speeds? The report focuses on tests whose reported location is **within 15 metres of a registered address point**. It compares LAN / Ethernet and mobile tests. The results describe this sample only.
+Do regions with higher incomes, greater economic output or higher employment also record faster internet speeds?
+
+**All internet performance measurements in this report come exclusively from [ČTÚ-NetTest](https://nettest.ctu.gov.cz/en/HelpCTool), the certified measurement tool operated by the Czech Telecommunication Office.**
+
+The report compares LAN / Ethernet and mobile tests whose reported locations fall **within 15 metres of a registered address point**. The results describe this sample only.
 
 [Build the five pages manually in Power BI Desktop](BUILD.md) · [Download the eight aggregate CSV tables](Tables.zip)
 
