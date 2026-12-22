@@ -7,6 +7,31 @@ Power BI project for the ENGETO Data Academy
 
 Do regions with higher incomes, greater economic output or higher employment also record faster internet speeds? The report focuses on tests whose reported location is **within 15 metres of a registered address point**. It compares LAN / Ethernet and mobile tests. The results describe this sample only.
 
+[Build the five pages manually in Power BI Desktop](BUILD.md) · [Download the eight aggregate CSV tables](Tables.zip)
+
+## Quarterly findings
+
+**Download speed peaked in Q4 2024 at 45.39 Mbps.** After falling from 39.75 Mbps in Q1 to 37.26 Mbps in Q3, it rose by 8.13 Mbps (21.8%) in Q4. Compared with Q4 2023, download rose by 31.4% and upload rose from 16.15 to 19.87 Mbps. Latency increased slightly from 20.00 to 20.55 ms. Faster transfers did not coincide with a shorter delay in this comparison.
+
+| Quarter | Tests | Download (Mbps) | Upload (Mbps) | Latency (ms) | LAN download (Mbps) | Mobile download (Mbps) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2022 Q1 | 34,689 | 27.63 | 11.24 | 16.10 | 27.63 | — |
+| 2022 Q2 | 24,139 | 30.58 | 12.05 | 16.85 | 30.58 | — |
+| 2022 Q3 | 23,330 | 27.25 | 11.15 | 17.35 | 27.25 | — |
+| 2022 Q4 | 36,353 | 30.19 | 11.86 | 20.60 | 31.33 | 20.41 |
+| 2023 Q1 | 41,964 | 34.38 | 14.47 | 20.40 | 35.33 | 23.85 |
+| 2023 Q2 | 33,190 | 35.04 | 14.27 | 20.45 | 35.55 | 25.25 |
+| 2023 Q3 | 34,009 | 36.75 | 14.10 | 21.10 | 38.61 | 29.35 |
+| 2023 Q4 | 38,070 | 34.54 | 16.15 | 20.00 | 35.48 | 30.03 |
+| 2024 Q1 | 43,598 | 39.75 | 17.98 | 19.70 | 42.65 | 26.74 |
+| 2024 Q2 | 35,890 | 38.99 | 16.70 | 20.55 | 41.38 | 29.18 |
+| 2024 Q3 | 37,962 | 37.26 | 17.89 | 20.55 | 40.31 | 23.69 |
+| 2024 Q4 | 45,606 | 45.39 | 19.87 | 20.55 | 46.87 | 34.18 |
+
+The table uses the **median of eight regional medians** for each metric and the sum of eligible tests for counts. Within each region, quarterly medians come directly from individual tests in the three calendar months. Combined results pool LAN and mobile tests before taking the regional median. The final two columns separate the connections. A dash means no eligible tests.
+
+Both connection types rebounded in Q4 2024. From Q3 to Q4, mobile download rose from 23.69 to 34.18 Mbps, while LAN rose from 40.31 to 46.87 Mbps. The sample also grew from 37,962 to 45,606 tests. Voluntary participation and the mix of locations and devices can change. One strong quarter cannot establish a lasting improvement or a seasonal pattern. Mobile results for Q4 2022 come almost entirely from December (9,258 of 9,259 tests). Use 2023 onward for full-quarter mobile comparisons.
+
 ## Explore the report
 
 Open `Czech-Digital-Divide.pbix` in a recent version of Power BI Desktop. The file includes the aggregated data. To check the results, select **2024** and **Prague** on the Overview page and leave the **Test connection** filter at **All**. The cards should show **20,501 tests** and **77.8 Mbps**.
@@ -14,7 +39,7 @@ Open `Czech-Digital-Divide.pbix` in a recent version of Power BI Desktop. The fi
 | Page | What to explore |
 | --- | --- |
 | Overview | Compare regional download speeds and disposable income for one year. |
-| Internet | Select LAN / Ethernet or Mobile to compare monthly speeds, latency and test counts over time. |
+| Internet | Start at quarters. Drill up to years or expand down to months on each of the three charts. Compare LAN / Ethernet and Mobile. |
 | Economy | Compare GDP, household income and employment. Use the group filter to isolate Prague or the other seven regions. |
 | Relationships | Select one year and compare the scatter plots before and after excluding Prague. |
 | Regional profile | Select one region to see its annual results and download speed gap relative to all eight regions. |
@@ -64,7 +89,7 @@ In 2024 the median of regional median download speeds changed from 41.86 to 39.3
 
 The gap between Prague and Central Bohemia was 46.33 Mbps. The connection types cover different users and devices.
 
-## How did speeds change?
+## Annual context
 
 | Year | Included tests | Combined (Mbps) | LAN / Ethernet (Mbps) | Mobile (Mbps) |
 | --- | ---: | ---: | ---: | ---: |
@@ -74,7 +99,9 @@ The gap between Prague and Central Bohemia was 46.33 Mbps. The connection types 
 
 Each value is the median of regional medians. Almost all tests from January through November 2022 used LAN / Ethernet. The 2022 mobile sample mainly represents December.
 
-## How does speed relate to the economy?
+## Annual economic comparisons
+
+The economic series in the model are annual. Each correlation pairs a full-year speed measure with the same year's economic observation. Repeating an annual GDP value across four quarters would give a misleading impression of quarterly precision.
 
 Pearson correlations for 2024 give one observation to each region. Positive values indicate that higher download speeds and economic values tend to occur together. Negative values indicate the opposite pattern.
 
@@ -113,7 +140,7 @@ Of 3,173,529 test records, **690,581 (21.8%)** passed the initial quality, geogr
 - Each test is an observation. One person may run multiple tests. Voluntary tests cannot establish household coverage or represent every connection in a region.
 - Download and upload speeds are in Mbps, converted from kbit/s by dividing by 1,000. Latency is in milliseconds. Lower latency means less delay. LAN describes the test connection and does not establish the underlying access technology.
 - Regional medians are calculated from individual tests for each year and month separately. The **All** category uses the original observations across network types. Adding its count to the separate network counts would double-count tests.
-- For multiple regions or years, the report takes the median of regional annual medians and the unweighted mean of economic indicators. Monthly charts use regional monthly medians. These summaries give equal weight to each regional period and differ from national population-weighted statistics.
+- For multiple regions or years, the report takes the median of regional annual medians and the unweighted mean of economic indicators. The Internet charts switch between annual, quarterly and monthly regional medians. Internet cards summarize the selected region-quarter rows and stay quarterly when drilling. These summaries give equal weight to each regional period and differ from national population-weighted statistics.
 - GDP per capita in current euros reflects price and exchange rate movements. Net household disposable income per person in purchasing power standards (PPS) uses national price adjustments and cannot capture differences in living costs within Czechia. Employment covers people aged 20–64 of both sexes.
 
 ## Sources and processing
@@ -126,7 +153,7 @@ Of 3,173,529 test records, **690,581 (21.8%)** passed the initial quality, geogr
 
 ## Power BI model and reproducibility
 
-The Region and Year dimensions filter Internet, Monthly and Economy through six one-to-many relationships. The disconnected Selection table controls network measures through SELECTEDVALUE. The calculated Group column separates Prague from the other regions and forms the first level of the Group → Region hierarchy.
+Region and Year filter Internet, Quarterly, Monthly and Economy through eight one-to-many relationships. Year also filters Timeline. The Year → Quarter → Month hierarchy controls the Internet charts. ISINSCOPE selects the period and TREATAS applies its keys to the corresponding table. The disconnected Selection table controls network measures through SELECTEDVALUE. The calculated Group column separates Prague from the other regions and forms the first level of the Group → Region hierarchy.
 
 To edit the source project, extract [Digital.zip](Digital.zip), open `PowerBI/Digital.pbip` in Power BI Desktop with PBIR support and select **Refresh**. The aggregate tables are embedded in Power Query. No external database connection or local data path is required.
 
@@ -142,6 +169,7 @@ python scripts/filter_addresses.py
 python scripts/report.py
 python scripts/check.py
 python scripts/analysis.py
+python scripts/quarterly.py
 ```
 
 Keep the local `.cache` directory private. It contains individual locations. Use a fresh folder when changing source files or processing rules. The scripts generate the aggregate tables, the regional sensitivity table in `data/AddressImpact.csv`, the monthly exclusion log in `data/Audit.csv`, the Power BI source project and the correlation results. The checks verify counts, visual boundaries and model field references.
