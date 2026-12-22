@@ -32,6 +32,63 @@ The table uses the **median of eight regional medians** for each metric and the 
 
 Both connection types rebounded in Q4 2024. From Q3 to Q4, mobile download rose from 23.69 to 34.18 Mbps, while LAN rose from 40.31 to 46.87 Mbps. The sample also grew from 37,962 to 45,606 tests. Voluntary participation and the mix of locations and devices can change. One strong quarter cannot establish a lasting improvement or a seasonal pattern. Mobile results for Q4 2022 come almost entirely from December (9,258 of 9,259 tests). Use 2023 onward for full-quarter mobile comparisons.
 
+### Which regions improved in Q4?
+
+Seven of the eight NUTS 2 regions recorded a higher median download speed in Q4 2024 than in Q4 2023. Central Moravia was the exception. Moravia-Silesia and Northwest ranked second and third in Q4 2024, while Central Bohemia ranked sixth despite its high disposable income.
+
+| Region | Q4 2023 (Mbps) | Q4 2024 (Mbps) | Year-on-year change |
+| --- | ---: | ---: | ---: |
+| Prague | 55.20 | 88.04 | +59.5% |
+| Moravia-Silesia | 48.40 | 60.82 | +25.7% |
+| Northwest | 33.73 | 50.09 | +48.5% |
+| Southeast | 35.35 | 48.33 | +36.7% |
+| Northeast | 28.86 | 42.45 | +47.1% |
+| Central Bohemia | 27.27 | 36.09 | +32.3% |
+| Central Moravia | 42.12 | 34.39 | -18.4% |
+| Southwest | 28.20 | 32.47 | +15.1% |
+
+### Does the link with prosperity hold in every quarter?
+
+**Prague changes the sign of the GDP correlation in all 12 quarters.** Across eight regions the association was consistently positive. Among the seven regions outside Prague, it was consistently negative. Disposable income followed the same pattern. Employment outside Prague had a positive correlation only in Q2 2023, and it was close to zero (+0.04).
+
+Each cell is a Pearson correlation across regions. We pair each region's quarterly median download speed (LAN and mobile combined) with its **annual** GDP per capita, household disposable income per capita in PPS, or employment rate for ages 20–64. The columns marked 8 include Prague and those marked 7 exclude it. Each region has equal weight.
+
+| Quarter | GDP · 8 | GDP · 7 | Income · 8 | Income · 7 | Employment · 8 | Employment · 7 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2022 Q1 | +0.92 | -0.40 | +0.74 | -0.60 | +0.39 | -0.78 |
+| 2022 Q2 | +0.44 | -0.78 | +0.25 | -0.54 | +0.14 | -0.29 |
+| 2022 Q3 | +0.86 | -0.64 | +0.68 | -0.57 | +0.41 | -0.45 |
+| 2022 Q4 | +0.87 | -0.58 | +0.67 | -0.64 | +0.44 | -0.40 |
+| 2023 Q1 | +0.71 | -0.13 | +0.50 | -0.44 | +0.27 | -0.51 |
+| 2023 Q2 | +0.94 | -0.12 | +0.78 | -0.40 | +0.68 | +0.04 |
+| 2023 Q3 | +0.81 | -0.44 | +0.59 | -0.64 | +0.38 | -0.58 |
+| 2023 Q4 | +0.66 | -0.31 | +0.43 | -0.53 | +0.08 | -0.81 |
+| 2024 Q1 | +0.90 | -0.30 | +0.75 | -0.55 | +0.46 | -0.50 |
+| 2024 Q2 | +0.92 | -0.42 | +0.78 | -0.58 | +0.47 | -0.60 |
+| 2024 Q3 | +0.87 | -0.15 | +0.71 | -0.50 | +0.39 | -0.52 |
+| 2024 Q4 | +0.81 | -0.37 | +0.66 | -0.49 | +0.26 | -0.73 |
+
+The same annual economic observation appears in four comparisons. The 12 quarters reuse the same regions and are statistically dependent. These results describe how the regional ranking of speeds relates to economic levels. They cannot establish that faster connections raise GDP, that lower income improves speeds, or that subsidies caused the observed changes. Run `python scripts/quarterly.py` after data preparation to reproduce both quarterly tables of metrics and correlations. The Relationships page retains annual comparisons.
+
+### Could public broadband investment help explain the pattern?
+
+The Czech Ministry of Industry and Trade (MPO) targeted underserved locations, including sparsely populated areas where commercial investment was less attractive. Its [second OP PIK high-speed internet call](https://mpo.gov.cz/cz/podnikani/dotace-a-podpora-podnikani/oppik-2014-2020/aktualni-informace/vyhlaseni-ii--vyzvy-programu-podpory-vysokorychlostni-internet--243493/) identified eligible areas and addresses after public consultation. Subsidised next-generation access (NGA) networks could therefore improve speeds in some lower-income areas. Regional income alone cannot tell us where investment took place.
+
+- Open the [BCO Czech Republic funding map](https://bcocz.maps.arcgis.com/apps/instant/sidebar/index.html?appid=b0a9566bbc624f2f873532176c5b9bf6). Inspect fixed-network projects and supported addresses separately from mobile projects, eligible areas and unrealised projects. Check the project status before interpreting the map.
+- The [BCO project register](https://www.bconetwork.cz/cz/dotacni-projekty/259/) covers OP PIK, NPO and OP TAK. Its [workbook dated 13 October 2026](https://www.bconetwork.cz/ke-stazeni/VO/VO-nabidka-za-projekty_stav%20k%20202610.xlsx) includes RÚIAN address IDs, settlement unit codes, project IDs, technologies and dates. Some dates are forecasts or cover only part of a settlement unit. The register postdates the study period.
+
+For the OP PIK calls II and IV, the workbook lists **18,251 distinct address IDs with a 2023 date**. Most entries during the study period fall in that year. The dates do not establish when individual households connected.
+
+| Year in the BCO register | Address rows | Distinct address IDs | Distinct project IDs |
+| --- | ---: | ---: | ---: |
+| 2022 | 157 | 157 | 2 |
+| 2023 | 18,251 | 18,251 | 43 |
+| 2024 | 78 | 73 | 2 |
+
+To reproduce the counts, use the workbook's second sheet. Filter column D to OP PIK calls II and IV, group column H by calendar year and restrict it to 2022–2024. Count rows and distinct values in columns A (address) and E (project) within each year. An ID may appear in multiple years. The 2024 total illustrates why counting rows can overstate the number of addresses. These records alone cannot explain the Q4 2024 increase.
+
+These sources provide context only. The report's 15 m filter checks proximity to **any** registered address. It does not identify a subsidised connection. To investigate an effect, verify service availability dates during 2022–2024, link supported address IDs privately to eligible LAN tests, and compare quarterly changes before and after activation against similar unsupported locations with comparable prior trends. Account for location uncertainty, competing deployments, settlement density and changing test participation. Publish only aggregated results.
+
 ## Explore the report
 
 Open `Czech-Digital-Divide.pbix` in a recent version of Power BI Desktop. The file includes the aggregated data. To check the results, select **2024** and **Prague** on the Overview page and leave the **Test connection** filter at **All**. The cards should show **20,501 tests** and **77.8 Mbps**.
