@@ -87,7 +87,28 @@ For the OP PIK calls II and IV, the workbook lists **18,251 distinct address IDs
 
 To reproduce the counts, use the workbook's second sheet. Filter column D to OP PIK calls II and IV, group column H by calendar year and restrict it to 2022–2024. Count rows and distinct values in columns A (address) and E (project) within each year. An ID may appear in multiple years. The 2024 total illustrates why counting rows can overstate the number of addresses. These records alone cannot explain the Q4 2024 increase.
 
-These sources provide context only. The report's 15 m filter checks proximity to **any** registered address. It does not identify a subsidised connection. To investigate an effect, verify service availability dates during 2022–2024, link supported address IDs privately to eligible LAN tests, and compare quarterly changes before and after activation against similar unsupported locations with comparable prior trends. Account for location uncertainty, competing deployments, settlement density and changing test participation. Publish only aggregated results.
+### NPO case study — Central Moravia, Q4 2024
+
+**The network went live during the study period. The available tests cannot establish the size or direction of a local effect.** The Czech National Recovery Plan (NPO) funded a very high capacity network (VHCN) in intervention area NIO13. [Sprintel's project information](https://sprintel.cz/sprintel-cz/internet/dotace-2023-2025/ostatni-informace/) identifies project `CZ.31.1.0/0.0/0.0/22_011/0004147`. Its [completion record](https://sprintel.cz/sprintel-cz/internet/dotace-2023-2025/stav-realizaceprojektu/) confirms two launch dates. The figures below describe addresses listed for connection. Household subscription counts are unknown.
+
+| Launch date | Localities and listed addresses | Total |
+| --- | --- | ---: |
+| 1 November 2024 | Čechůvky (55), Kraličky (39), Klopotovice (102), Ivaň (1), Lobodice (257) | 454 |
+| 1 December 2024 | Ondratice (161), Sněhotice and nearby Brodek u Prostějova (58) | 219 |
+| Both phases | NIO13 | **673** |
+
+**Why the address counts differ.** The [operator's separate inventory](https://sprintel.cz/adresy_dotace.xls) has 768 NIO13 rows, including 63 without a RÚIAN ID. We located 703 of the 705 unique numeric IDs in the December 2024 RÚIAN snapshot. Of those, 700 also appeared under the same project in the BCO workbook. These later lists cannot reconstruct exactly which addresses were available on each launch day. We use 673 for the operator's two phases and the matched points for an exploratory proximity check. No address IDs or coordinates are included in this repository.
+
+**Local check.** For each eligible 2024 NetTest observation we found the nearest of the 703 listed points, kept matches within 15 m confirmed by BCO and assigned the launch month by locality. We used December for Ondratice and Brodek u Prostějova (including Sněhotice), November elsewhere. There were 67 nearby tests, including 30 LAN / Ethernet tests. We restricted the comparison to LAN to reduce direct mobile network effects. These are medians of local tests, distinct from the regional summaries. The test location does not identify a subscriber or prove use of the funded network.
+
+| LAN comparison | Earlier tests | Later tests | Earlier median (Mbps) | Later median (Mbps) | Address points in both periods |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| January through the month before launch vs launch through December | 24 | 6 | 20.52 | 37.19 | 2 |
+| Month before launch vs launch month only | 6 | 6 | 77.36 | 37.19 | 0 |
+
+The direction reverses when we shorten the earlier window. The two samples cover different locations and the study ends only one or two months after launch. **Neither comparison supports a causal claim.** Longer follow-up, confirmed service use and similar untreated locations would be needed. For Central Moravia as a whole, combined median download fell from 42.12 to 34.39 Mbps year on year in Q4 (−18.4%). The regional result covers 4,556 tests in Q4 2024, including mobile tests, across a much larger area. It cannot measure the success of this project.
+
+The funding programmes have different timelines. The OP PIK table above uses register dates. The NPO case uses confirmed operator launch dates. For [OP TAK call I](https://optak.gov.cz/vysokorychlostni-internet-vyzva-i/a-339/) the earliest populated expected service year in column L of the BCO workbook's first sheet was 2027. We found no verified launch for that call within 2022–2024.
 
 ## Explore the report
 
@@ -98,10 +119,10 @@ Open `Czech-Digital-Divide.pbix` in a recent version of Power BI Desktop. The fi
 | Overview | Compare regional download speeds and disposable income for one year. |
 | Internet | Start at quarters. Drill up to years or expand down to months on each of the three charts. Compare LAN / Ethernet and Mobile. |
 | Economy | Compare GDP, household income and employment. Use the group filter to isolate Prague or the other seven regions. |
-| Relationships | Select one year and compare the scatter plots before and after excluding Prague. |
-| Regional profile | Select one region to see its annual results and download speed gap relative to all eight regions. |
+| Relationships | Select one year and compare the scatter plots before and after excluding Prague. The fixed note summarizes all 12 quarterly comparisons. |
+| Regional profile | Select one region to see its annual results and download speed gap relative to all eight regions. The fixed NPO case study below the table stays on Central Moravia. |
 
-Use the navigation bar at the bottom of each page. Filters apply to the current page. The **Test connection** filter affects internet metrics only.
+Use the navigation bar at the bottom of each page. Filters apply to interactive visuals on the current page. Fixed research notes are independent of slicers. The **Test connection** filter affects internet metrics only.
 
 ## Why exclude Wi-Fi and separate mobile tests?
 
@@ -158,7 +179,7 @@ Each value is the median of regional medians. Almost all tests from January thro
 
 ## Annual economic comparisons
 
-The economic series in the model are annual. Each correlation pairs a full-year speed measure with the same year's economic observation. Repeating an annual GDP value across four quarters would give a misleading impression of quarterly precision.
+The economic series in the model are annual. The annual comparisons below and the interactive scatter plots use full-year speeds. The separate quarterly check above varies only the speed window within each year. It cannot track quarterly economic change.
 
 Pearson correlations for 2024 give one observation to each region. Positive values indicate that higher download speeds and economic values tend to occur together. Negative values indicate the opposite pattern.
 
@@ -228,5 +249,7 @@ python scripts/check.py
 python scripts/analysis.py
 python scripts/quarterly.py
 ```
+
+For the optional NPO check, run `python scripts/npo.py` from the same directory after processing the data. It checks the source file hashes and stops if the publishers replace their files. The script prints only aggregates. The published case study is a fixed annotation. Review it manually if the source editions change.
 
 Keep the local `.cache` directory private. It contains individual locations. Use a fresh folder when changing source files or processing rules. The scripts generate the aggregate tables, the regional sensitivity table in `data/AddressImpact.csv`, the monthly exclusion log in `data/Audit.csv`, the Power BI source project and the correlation results. The checks verify counts, visual boundaries and model field references.

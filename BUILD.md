@@ -81,11 +81,22 @@ Use two clustered regional bar charts with [GDP per capita] and [Income per capi
 
 ### Relationships
 
-Create three scatter charts. Assign Region[Region] to the field that separates points (Legend), [Download speed] to Y and [Tests] to Tooltips. Set X to [GDP per capita], [Income per capita] and [Employment] respectively. Underneath, add a clustered column chart with region on X and [Tests] on Y. Select 2024 and compare all eight points with the seven remaining after choosing Other regions. Keep the economic comparisons annual.
+Create three scatter charts. Assign Region[Region] to the field that separates points (Legend), [Download speed] to Y and [Tests] to Tooltips. Set X to [GDP per capita], [Income per capita] and [Employment] respectively. Underneath, add a clustered column chart with region on X and [Tests] on Y. Select 2024 and compare all eight points with the seven remaining after choosing Other regions. Keep the economic comparisons annual. Add a fixed text box beneath the count chart. Summarize the [quarterly evidence](README.md#does-the-link-with-prosperity-hold-in-every-quarter) for All connections. The GDP and income correlations were positive in all 12 quarters and negative in all 12 without Prague. Employment was positive only once without Prague. Label this note as independent of slicers.
 
 ### Regional profile
 
 Add cards for [Download speed], [Download gap], [Income per capita] and [Tests]. Create a clustered column chart for annual download and upload, plus a line chart for annual GDP per capita. Add a table with year, tests, download, upload, latency, GDP per capita, income per capita and employment. Disable totals. Select one region to interpret the gap against all regions.
+
+### Add the NPO case study to Regional profile
+
+Keep the report at five pages. On Regional profile set the two middle charts to Y = 339 and height = 172 px. Set the annual table to Y = 520 and height = 160 px. Use **Insert → Text box** to create a fixed heading at Y = 690 and three text blocks at Y = 727 above the navigator. Use 15 pt navy for the heading and 12 pt for the blocks.
+
+- Heading — NPO · Central Moravia / Sprintel NIO13, Q4 2024 / Fixed case study, independent of filters.
+- Left — 673 addresses listed for connection. 454 on 1 November and 219 on 1 December. Active subscriptions unknown.
+- Centre — LAN tests within 15 m of listed sites. 24 before launch and 6 from launch onward. Only two address points appeared in both periods.
+- Right — Regional download fell 18.4% year on year. Too few local tests to attribute a change to the rollout. Refer to the [case study](README.md#npo-case-study--central-moravia-q4-2024).
+
+These are static research notes. Leave the eight model tables unchanged. Switch the region slicer to Prague and check that the annual table changes while the labelled Central Moravia note stays fixed.
 
 ## 7. Check and save
 
