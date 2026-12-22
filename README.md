@@ -51,7 +51,7 @@ Seven of the eight NUTS 2 regions recorded a higher median download speed in Q4 
 
 **Prague changes the sign of the GDP correlation in all 12 quarters.** Across eight regions the association was consistently positive. Among the seven regions outside Prague, it was consistently negative. Disposable income followed the same pattern. Employment outside Prague had a positive correlation only in Q2 2023, and it was close to zero (+0.04).
 
-Each cell is a Pearson correlation across regions. We pair each region's quarterly median download speed (LAN and mobile combined) with its **annual** GDP per capita, household disposable income per capita in PPS, or employment rate for ages 20–64. The columns marked 8 include Prague and those marked 7 exclude it. Each region has equal weight.
+Each cell is a Pearson correlation across regions. Each region’s quarterly median download speed (LAN and mobile combined) is paired with its **annual** GDP per capita, household disposable income per capita in PPS, or employment rate for ages 20–64. The columns marked 8 include Prague and those marked 7 exclude it. Each region has equal weight.
 
 | Quarter | GDP · 8 | GDP · 7 | Income · 8 | Income · 7 | Employment · 8 | Employment · 7 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -72,7 +72,7 @@ The same annual economic observation appears in four comparisons. The 12 quarter
 
 ### Could public broadband investment help explain the pattern?
 
-The Czech Ministry of Industry and Trade (MPO) targeted underserved locations, including sparsely populated areas where commercial investment was less attractive. Its [second OP PIK high-speed internet call](https://mpo.gov.cz/cz/podnikani/dotace-a-podpora-podnikani/oppik-2014-2020/aktualni-informace/vyhlaseni-ii--vyzvy-programu-podpory-vysokorychlostni-internet--243493/) identified eligible areas and addresses after public consultation. Subsidised next-generation access (NGA) networks could therefore improve speeds in some lower-income areas. Regional income alone cannot tell us where investment took place.
+The Czech Ministry of Industry and Trade (MPO) targeted underserved locations, including sparsely populated areas where commercial investment was less attractive. Its [second OP PIK high-speed internet call](https://mpo.gov.cz/cz/podnikani/dotace-a-podpora-podnikani/oppik-2014-2020/aktualni-informace/vyhlaseni-ii--vyzvy-programu-podpory-vysokorychlostni-internet--243493/) identified eligible areas and addresses after public consultation. Subsidised next-generation access (NGA) networks could therefore improve speeds in some lower-income areas. Investment locations cannot be inferred from regional income alone.
 
 - Open the [BCO Czech Republic funding map](https://bcocz.maps.arcgis.com/apps/instant/sidebar/index.html?appid=b0a9566bbc624f2f873532176c5b9bf6). Inspect fixed-network projects and supported addresses separately from mobile projects, eligible areas and unrealised projects. Check the project status before interpreting the map.
 - The [BCO project register](https://www.bconetwork.cz/cz/dotacni-projekty/259/) covers OP PIK, NPO and OP TAK. Its [workbook dated 13 October 2026](https://www.bconetwork.cz/ke-stazeni/VO/VO-nabidka-za-projekty_stav%20k%20202610.xlsx) includes RÚIAN address IDs, settlement unit codes, project IDs, technologies and dates. Some dates are forecasts or cover only part of a settlement unit. The register postdates the study period.
@@ -85,11 +85,11 @@ For the OP PIK calls II and IV, the workbook lists **18,251 distinct address IDs
 | 2023 | 18,251 | 18,251 | 43 |
 | 2024 | 78 | 73 | 2 |
 
-To reproduce the counts, use the workbook's second sheet. Filter column D to OP PIK calls II and IV, group column H by calendar year and restrict it to 2022–2024. Count rows and distinct values in columns A (address) and E (project) within each year. An ID may appear in multiple years. The 2024 total illustrates why counting rows can overstate the number of addresses. These records alone cannot explain the Q4 2024 increase.
+To reproduce the counts, use the workbook's second sheet. Filter column D to OP PIK calls II and IV, group column H by calendar year and restrict it to 2022–2024. Count rows and distinct values in columns A (address) and E (project) within each year. An ID may appear in multiple years. The 2024 total illustrates why counting rows can overstate the number of addresses. The Q4 2024 increase cannot be attributed to these projects on the basis of register dates alone.
 
 ### NPO case study — Central Moravia, Q4 2024
 
-**The network went live during the study period. The available tests cannot establish the size or direction of a local effect.** The Czech National Recovery Plan (NPO) funded a very high capacity network (VHCN) in intervention area NIO13. [Sprintel's project information](https://sprintel.cz/sprintel-cz/internet/dotace-2023-2025/ostatni-informace/) identifies project `CZ.31.1.0/0.0/0.0/22_011/0004147`. Its [completion record](https://sprintel.cz/sprintel-cz/internet/dotace-2023-2025/stav-realizaceprojektu/) confirms two launch dates. The figures below describe addresses listed for connection. Household subscription counts are unknown.
+**The network went live during the study period. It is not possible to determine from the available tests whether the rollout affected local speeds or by how much.** The Czech National Recovery Plan (NPO) funded a very high capacity network (VHCN) in intervention area NIO13. [Sprintel's project information](https://sprintel.cz/sprintel-cz/internet/dotace-2023-2025/ostatni-informace/) identifies project `CZ.31.1.0/0.0/0.0/22_011/0004147`. Its [completion record](https://sprintel.cz/sprintel-cz/internet/dotace-2023-2025/stav-realizaceprojektu/) confirms two launch dates. The figures below describe addresses listed for connection. Household subscription counts are unknown.
 
 | Launch date | Localities and listed addresses | Total |
 | --- | --- | ---: |
@@ -97,18 +97,18 @@ To reproduce the counts, use the workbook's second sheet. Filter column D to OP 
 | 1 December 2024 | Ondratice (161), Sněhotice and nearby Brodek u Prostějova (58) | 219 |
 | Both phases | NIO13 | **673** |
 
-**Why the address counts differ.** The [operator's separate inventory](https://sprintel.cz/adresy_dotace.xls) has 768 NIO13 rows, including 63 without a RÚIAN ID. We located 703 of the 705 unique numeric IDs in the December 2024 RÚIAN snapshot. Of those, 700 also appeared under the same project in the BCO workbook. These later lists cannot reconstruct exactly which addresses were available on each launch day. We use 673 for the operator's two phases and the matched points for an exploratory proximity check. No address IDs or coordinates are included in this repository.
+**Why the address counts differ.** The [operator's separate inventory](https://sprintel.cz/adresy_dotace.xls) has 768 NIO13 rows, including 63 without a RÚIAN ID. A match was found for 703 of the 705 unique numeric IDs in the December 2024 RÚIAN snapshot. Of those, 700 also appeared under the same project in the BCO workbook. From the later records alone, it is not possible to reconstruct the exact list of addresses where service was available on each launch date. The total of 673 comes from the operator’s figures for the two rollout phases. The matched address points serve only for the proximity check. No address IDs or coordinates are included in this repository.
 
-**Local check.** For each eligible 2024 NetTest observation we found the nearest of the 703 listed points, kept matches within 15 m confirmed by BCO and assigned the launch month by locality. We used December for Ondratice and Brodek u Prostějova (including Sněhotice), November elsewhere. There were 67 nearby tests, including 30 LAN / Ethernet tests. We restricted the comparison to LAN to reduce direct mobile network effects. These are medians of local tests, distinct from the regional summaries. The test location does not identify a subscriber or prove use of the funded network.
+**Local check.** Each eligible 2024 NetTest observation was matched to the nearest of the 703 listed points. Only matches within 15 m of a point also listed by BCO were retained. The assigned launch month was December for Ondratice and Brodek u Prostějova (including Sněhotice) and November elsewhere. There were 67 nearby tests, including 30 LAN / Ethernet tests. The comparison includes only LAN tests to limit the influence of mobile networks. These are medians of local tests, distinct from the regional summaries. The test location does not identify a subscriber or prove use of the funded network.
 
 | LAN comparison | Earlier tests | Later tests | Earlier median (Mbps) | Later median (Mbps) | Address points in both periods |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | January through the month before launch vs launch through December | 24 | 6 | 20.52 | 37.19 | 2 |
 | Month before launch vs launch month only | 6 | 6 | 77.36 | 37.19 | 0 |
 
-The direction reverses when we shorten the earlier window. The two samples cover different locations and the study ends only one or two months after launch. **Neither comparison supports a causal claim.** Longer follow-up, confirmed service use and similar untreated locations would be needed. For Central Moravia as a whole, combined median download fell from 42.12 to 34.39 Mbps year on year in Q4 (−18.4%). The regional result covers 4,556 tests in Q4 2024, including mobile tests, across a much larger area. It cannot measure the success of this project.
+The median download speed rose in the full-period comparison and fell in the one-month comparison. The two samples cover different locations and the study ends only one or two months after launch. **Neither comparison supports a causal claim.** Longer follow-up, confirmed service use and similar untreated locations would be needed. For Central Moravia as a whole, combined median download fell from 42.12 to 34.39 Mbps year on year in Q4 (−18.4%). The regional result covers 4,556 tests in Q4 2024, including mobile tests, across a much larger area. The local impact of the project cannot be inferred from this regional figure.
 
-The funding programmes have different timelines. The OP PIK table above uses register dates. The NPO case uses confirmed operator launch dates. For [OP TAK call I](https://optak.gov.cz/vysokorychlostni-internet-vyzva-i/a-339/) the earliest populated expected service year in column L of the BCO workbook's first sheet was 2027. We found no verified launch for that call within 2022–2024.
+The funding programmes have different timelines. The OP PIK table above uses register dates. The NPO case uses confirmed operator launch dates. For [OP TAK call I](https://optak.gov.cz/vysokorychlostni-internet-vyzva-i/a-339/) the earliest populated expected service year in column L of the BCO workbook's first sheet was 2027. No launch under that call could be verified for 2022–2024 from the records reviewed.
 
 ## Explore the report
 
@@ -133,7 +133,7 @@ Use the navigation bar at the bottom of each page. Filters apply to interactive 
 Use **Test connection** to compare samples on the same basis.
 
 - **LAN / Ethernet** excludes direct mobile tests. It is the closest available proxy for a wired connection to the router. A mobile or fixed wireless service can still supply that router. NetTest does not reliably identify the underlying last-mile technology in these records.
-- **Mobile** includes cellular tests, including mixed or unspecified generations. It cannot isolate the effect of 5G deployment.
+- **Mobile** includes cellular tests, including mixed or unspecified generations. The effect of 5G deployment cannot be isolated within this category.
 - **All** pools the individual LAN / Ethernet and mobile tests before calculating each regional median. Unclassified connections are excluded.
 
 ## What does the address filter change?
@@ -146,7 +146,7 @@ For every eligible test, the analysis finds the nearest address point in the Cze
 | LAN / Ethernet | 531,286 | 344,313 | 64.8% | 465,552 | 498,090 |
 | Mobile | 159,295 | 84,487 | 53.0% | 119,429 | 134,262 |
 
-**This is a location screen, not a fraud detector.** It removes tests far from registered addresses, including many outdoor or moving tests. A genuine measurement may fall outside the radius in a large building, on a campus or in a rural area. An address point may represent an entrance rather than the device location. A nearby point cannot establish who ran a test or whether its location was genuine.
+**This is a location screen, not a fraud detector.** It removes tests far from registered addresses, including many outdoor or moving tests. A genuine measurement may fall outside the radius in a large building, on a campus or in a rural area. An address point may represent an entrance rather than the device location. It is not possible to verify the identity of the tester or the accuracy of the reported location from proximity alone.
 
 The 15 m cutoff applies to distance, independently of the reported location accuracy. Of the 428,800 retained tests, 206,604 report a location uncertainty above 15 m. Requiring both distance and reported uncertainty to be at most 15 m would retain 222,196 tests. The 30 m and 50 m columns illustrate sensitivity to the radius. Only the 15 m sample enters Power BI.
 
@@ -179,7 +179,7 @@ Each value is the median of regional medians. Almost all tests from January thro
 
 ## Annual economic comparisons
 
-The economic series in the model are annual. The annual comparisons below and the interactive scatter plots use full-year speeds. The separate quarterly check above varies only the speed window within each year. It cannot track quarterly economic change.
+The economic series in the model are annual. The annual comparisons below and the interactive scatter plots use full-year speeds. The separate quarterly check above varies only the speed window within each year. Quarterly changes in economic conditions cannot be inferred from annual figures.
 
 Pearson correlations for 2024 give one observation to each region. Positive values indicate that higher download speeds and economic values tend to occur together. Negative values indicate the opposite pattern.
 
@@ -213,7 +213,7 @@ On 21 December 2026, all twelve monthly NetTest archives for 2025 were available
 
 ## Data quality and interpretation
 
-Of 3,173,529 test records, **690,581 (21.8%)** passed the initial quality, geography and connection filters. The filters excluded 75 invalid tests, 1,918,058 records with missing or insufficiently precise location data and 30,697 points outside the selected polygons. We then excluded 533,807 Wi-Fi tests (including two IWLAN records labelled 4G) and 311 unclassified tests. The 15 m screen then removed 261,781 tests and retained 428,800. Tests without usable locations may differ from those included.
+Of 3,173,529 test records, **690,581 (21.8%)** passed the initial quality, geography and connection filters. The filters excluded 75 invalid tests, 1,918,058 records with missing or insufficiently precise location data and 30,697 points outside the selected polygons. The next step excluded 533,807 Wi-Fi tests (including two IWLAN records labelled 4G) and 311 unclassified tests. The 15 m screen then removed 261,781 tests and retained 428,800. Tests without usable locations may differ from those included.
 
 - Each test is an observation. One person may run multiple tests. Voluntary tests cannot establish household coverage or represent every connection in a region.
 - Download and upload speeds are in Mbps, converted from kbit/s by dividing by 1,000. Latency is in milliseconds. Lower latency means less delay. LAN describes the test connection and does not establish the underlying access technology.
